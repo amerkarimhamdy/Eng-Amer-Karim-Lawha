@@ -126,6 +126,9 @@ function drawScene(){
   S.save();
   S.translate(BX+BW*0.88,BY+BH);S.rotate(-0.10);S.fillRect(-9,0,18,H*0.34);S.restore();
   S.fillStyle="#3f2914";S.fillRect(BX+BW*0.44,BY+BH+H*0.02,16,H*0.30);
+  /* shadow of the board on the wall */
+  S.fillStyle="rgba(0,0,0,.35)";
+  S.fillRect(BX-6,BY-6,BW+44,BH+44);
   /* board frame */
   S.fillStyle="#6b4a2a";S.fillRect(BX-16,BY-16,BW+32,BH+32);
   S.strokeStyle="rgba(20,12,6,.6)";S.lineWidth=2;S.strokeRect(BX-16,BY-16,BW+32,BH+32);
@@ -134,6 +137,14 @@ function drawScene(){
   cg.addColorStop(0,"#efe7d8");cg.addColorStop(1,"#ded3c0");
   S.fillStyle=cg;S.fillRect(BX,BY,BW,BH);
   S.strokeStyle="rgba(120,105,85,.35)";S.lineWidth=1.5;S.strokeRect(BX,BY,BW,BH);
+  /* canvas weave */
+  S.strokeStyle="rgba(160,145,120,.16)";S.lineWidth=1;
+  for(var tw=0;tw<26;tw++){var ty2=BY+tw*(BH/26);S.beginPath();S.moveTo(BX,ty2);S.lineTo(BX+BW,ty2);S.stroke();}
+  for(var tw2=0;tw2<20;tw2++){var tx2=BX+tw2*(BW/20);S.beginPath();S.moveTo(tx2,BY);S.lineTo(tx2,BY+BH);S.stroke();}
+  /* inner shadow where the canvas meets the frame */
+  var ish=S.createLinearGradient(BX,BY,BX+18,BY+18);
+  ish.addColorStop(0,"rgba(90,75,55,.22)");ish.addColorStop(1,"rgba(90,75,55,0)");
+  S.fillStyle=ish;S.fillRect(BX,BY,18,BH);S.fillRect(BX,BY,BW,14);
   /* strokes */
   for(var s2=0;s2<strokes.length;s2++){
     var st=strokes[s2];
@@ -152,9 +163,11 @@ function drawScene(){
     S.stroke();
   }
   /* palette table */
-  var px0=W*0.10,py0=H*0.80;
+  var px0=W*0.14,py0=H*0.86;
   S.fillStyle="rgba(0,0,0,.4)";S.beginPath();S.ellipse(px0+W*0.36,py0+H*0.14,W*0.34,H*0.03,0,0,6.284);S.fill();
-  S.fillStyle="#5c3d20";S.fillRect(px0,py0,W*0.72,H*0.045);
+  S.fillStyle="#4a3119";S.fillRect(px0+30,py0+H*0.045,14,H*0.085);
+  S.fillRect(px0+W*0.62,py0+H*0.045,14,H*0.085);
+  S.fillStyle="#5c3d20";S.fillRect(px0,py0,W*0.70,H*0.045);
   S.fillStyle="rgba(255,230,190,.10)";S.fillRect(px0,py0,W*0.72,H*0.006);
   for(var c=0;c<PALETTE.length;c++){
     var cxp=px0+W*0.05+c*W*0.115;
@@ -226,7 +239,7 @@ function inBoard(p){ return p[0]>=BX&&p[0]<=BX+BW&&p[1]>=BY&&p[1]<=BY+BH; }
 cv.addEventListener("pointerdown",function(e){
   var p=toCanvas(e);
   /* palette pick */
-  var px0=W*0.10,py0=H*0.80;
+  var px0=W*0.14,py0=H*0.86;
   for(var c=0;c<PALETTE.length;c++){
     var cxp=px0+W*0.05+c*W*0.115;
     if(Math.hypot(p[0]-cxp,p[1]-(py0-H*0.006))<28){ color=PALETTE[c]; syncSwatches(); render(); return; }
